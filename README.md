@@ -7,6 +7,7 @@
 ![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
 ![Postman](https://img.shields.io/badge/API%20Testing-Postman-FF6C37?logo=postman&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
+![CI](https://github.com/sarasabreen/qa-automation-portfolio/actions/workflows/maven-tests.yml/badge.svg)
 
 ## About this project
 
