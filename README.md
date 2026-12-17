@@ -26,7 +26,9 @@ A hands-on QA portfolio project built on the public **SauceDemo** e-commerce dem
 | **Test Scenarios** | Login (valid, invalid, locked-out user), inventory sorting (name, price), cart badge and cart contents, full checkout flow |
 | **Manual QA** | Test plan, 20 test cases, bug report template with severity/priority guide |
 | **API Testing** | Postman collection with 7 requests: health check, auth, create, read, update, delete and verify deletion |
-| **CI/CD** | GitHub Actions workflow running the TestNG suite in headless Chrome and uploading Surefire reports |
+| **SQL** | E-commerce practice schema + 10 QA queries (orphans, duplicates, totals mismatch, ranking, reporting) |
+| **Test Design** | Cheat sheet covering equivalence partitioning, BVA, decision tables, state transitions, exploratory testing |
+| **CI/CD** | GitHub Actions workflow running the TestNG suite in headless Chrome on push, PR and a daily schedule; uploads Surefire reports |
 
 ---
 
@@ -58,6 +60,12 @@ qa-automation-portfolio/
 │   ├── test-plan.md
 │   ├── test-cases.md
 │   └── bug-report-template.md
+├── sql/
+│   ├── schema.sql
+│   ├── queries.sql
+│   └── README.md
+├── docs/
+│   └── test-design-cheatsheet.md
 ├── src/test/
 │   ├── java/com/sarasabreen/qa/
 │   │   ├── base/BaseTest.java        # WebDriver setup/teardown, headless config

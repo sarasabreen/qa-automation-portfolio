@@ -5,6 +5,8 @@ on:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  schedule:
+    - cron: '15 5 * * *'   # daily smoke run at 05:15 UTC
   workflow_dispatch:
 
 jobs:
