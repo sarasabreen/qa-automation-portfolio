@@ -16,6 +16,7 @@ public class CartPage extends BasePage {
 
     public CartPage(WebDriver driver) {
         super(driver);
+        waitForVisible(By.className("cart_list"));
     }
 
     public List<String> getItemNames() {

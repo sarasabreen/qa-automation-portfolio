@@ -15,6 +15,7 @@ public class CheckoutPage extends BasePage {
 
     public CheckoutPage(WebDriver driver) {
         super(driver);
+        waitForVisible(firstNameInput);
     }
 
     public CheckoutPage enterCustomerDetails(String firstName, String lastName, String postalCode) {

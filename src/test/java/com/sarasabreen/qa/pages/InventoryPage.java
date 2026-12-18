@@ -3,6 +3,7 @@ package com.sarasabreen.qa.pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import java.util.List;
 
@@ -65,6 +66,11 @@ public class InventoryPage extends BasePage {
             throw new IllegalStateException("No add-to-cart buttons found");
         }
         buttons.get(0).click();
+        // Wait until React has persisted the cart state: the button changes to Remove
+        // and the cart badge is visible before any navigation happens.
+        wait.until(ExpectedConditions.attributeContains(
+                By.cssSelector("button[data-test^='remove']"), "data-test", "remove"));
+        waitForVisible(cartBadge);
         return this;
     }
 
@@ -74,6 +80,7 @@ public class InventoryPage extends BasePage {
 
     public CartPage goToCart() {
         click(cartLink);
+        wait.until(ExpectedConditions.urlContains("cart.html"));
         return new CartPage(driver);
     }
 
