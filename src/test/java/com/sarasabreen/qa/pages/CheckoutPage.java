@@ -2,6 +2,8 @@ package com.sarasabreen.qa.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.TimeoutException;
 
 public class CheckoutPage extends BasePage {
 
@@ -12,6 +14,9 @@ public class CheckoutPage extends BasePage {
     private final By finishButton = By.id("finish");
     private final By completeHeader = By.className("complete-header");
     private final By errorMessage = By.cssSelector("[data-test='error']");
+    private String firstName;
+    private String lastName;
+    private String postalCode;
 
     public CheckoutPage(WebDriver driver) {
         super(driver);
@@ -19,19 +24,35 @@ public class CheckoutPage extends BasePage {
     }
 
     public CheckoutPage enterCustomerDetails(String firstName, String lastName, String postalCode) {
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.postalCode = postalCode;
+        fillCustomerFields();
+        return this;
+    }
+
+    private void fillCustomerFields() {
         type(firstNameInput, firstName);
         type(lastNameInput, lastName);
         type(postalCodeInput, postalCode);
-        return this;
     }
 
     public CheckoutPage continueToOverview() {
         click(continueButton);
+        try {
+            wait.until(ExpectedConditions.urlContains("checkout-step-two.html"));
+        } catch (TimeoutException raceOrValidationError) {
+            // React may not have registered a value on the first pass; re-enter and retry once.
+            fillCustomerFields();
+            click(continueButton);
+            wait.until(ExpectedConditions.urlContains("checkout-step-two.html"));
+        }
         return this;
     }
 
     public CheckoutPage finishOrder() {
         click(finishButton);
+        wait.until(ExpectedConditions.urlContains("checkout-complete.html"));
         return this;
     }
 
