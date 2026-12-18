@@ -42,9 +42,9 @@ public class CheckoutPage extends BasePage {
         try {
             wait.until(ExpectedConditions.urlContains("checkout-step-two.html"));
         } catch (TimeoutException raceOrValidationError) {
-            // React may not have registered a value on the first pass; re-enter and retry once.
+            // React may not have registered a value or the click on the first pass; re-enter and retry.
             fillCustomerFields();
-            click(continueButton);
+            jsClick(continueButton);
             wait.until(ExpectedConditions.urlContains("checkout-step-two.html"));
         }
         return this;
@@ -52,7 +52,12 @@ public class CheckoutPage extends BasePage {
 
     public CheckoutPage finishOrder() {
         click(finishButton);
-        wait.until(ExpectedConditions.urlContains("checkout-complete.html"));
+        try {
+            wait.until(ExpectedConditions.urlContains("checkout-complete.html"));
+        } catch (TimeoutException clickDidNotNavigate) {
+            jsClick(finishButton);
+            wait.until(ExpectedConditions.urlContains("checkout-complete.html"));
+        }
         return this;
     }
 

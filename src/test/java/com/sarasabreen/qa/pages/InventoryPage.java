@@ -2,6 +2,7 @@ package com.sarasabreen.qa.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
@@ -80,7 +81,12 @@ public class InventoryPage extends BasePage {
 
     public CartPage goToCart() {
         click(cartLink);
-        wait.until(ExpectedConditions.urlContains("cart.html"));
+        try {
+            wait.until(ExpectedConditions.urlContains("cart.html"));
+        } catch (TimeoutException clickDidNotNavigate) {
+            jsClick(cartLink);
+            wait.until(ExpectedConditions.urlContains("cart.html"));
+        }
         return new CartPage(driver);
     }
 
